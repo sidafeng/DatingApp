@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:Dating.ViewModels"
+ x:Class="Dating.LoginPage" x:DataType="vm:LoginViewModel" Title="Log in" Shell.FlyoutBehavior="Disabled">
+ <Grid><Image Source="starfield.png" Aspect="AspectFill" InputTransparent="True" /><ScrollView><VerticalStackLayout Padding="28,38,28,28" Spacing="12" MaximumWidthRequest="460">
+  <HorizontalStackLayout Spacing="12" Margin="0,0,0,30"><Image Source="dating_mark.png" WidthRequest="44" HeightRequest="44" /><Label Text="DATING" CharacterSpacing="4" FontFamily="OpenSansSemibold" VerticalOptions="Center" FontSize="13" /></HorizontalStackLayout>
+  <Label Text="A whole universe.&#10;One real connection." FontFamily="OpenSansSemibold" FontSize="36" LineHeight="1.08" />
+  <Label Text="Find someone on your wavelength." Style="{StaticResource MutedText}" Margin="0,2,0,16" />
+  <Label Text="EMAIL ADDRESS" Style="{StaticResource FieldLabel}" />
+  <Border Padding="12,2"><Entry x:Name="EmailEntry" Text="{Binding Email, Mode=TwoWay}" Placeholder="you@example.com" Keyboard="Email" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" ReturnType="Next" /></Border>
+  <Label Text="PASSWORD" Style="{StaticResource FieldLabel}" />
+  <Border Padding="12,2"><Entry x:Name="PasswordEntry" Text="{Binding Password, Mode=TwoWay}" Placeholder="Your password" IsPassword="True" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" ReturnType="Go" ReturnCommand="{Binding LoginCommand}" /></Border>
+  <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Accent}" IsVisible="{Binding ErrorMessage, Converter={StaticResource HasText}}" />
+  <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="24" />
+  <Button Text="Find my orbit  →" Command="{Binding LoginCommand}" Margin="0,16,0,8" />
+  <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,12"><Label Text="New around here?" TextColor="{StaticResource Muted}" /><Label Text="Join Dating" TextColor="{StaticResource Accent}" FontFamily="OpenSansSemibold"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnCreateAccountTapped" /></Label.GestureRecognizers></Label></HorizontalStackLayout>
+  <Border BackgroundColor="{StaticResource SageSoft}" StrokeThickness="0" Padding="16" Margin="0,20,0,0"><Grid ColumnDefinitions="36,*"><Image Source="nav_matches.png" HeightRequest="22" /><Label Grid.Column="1" Text="For adults. For shared interests.&#10;For something worth starting." Style="{StaticResource MutedText}" TextColor="{StaticResource Sage}" FontSize="12" /></Grid></Border>
+ </VerticalStackLayout></ScrollView></Grid>
+</ContentPage>

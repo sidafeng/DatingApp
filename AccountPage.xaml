@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:Dating.ViewModels" xmlns:ui="clr-namespace:Dating.Controls"
+ x:Class="Dating.AccountPage" x:DataType="vm:HomeViewModel" Title="You">
+ <Grid RowDefinitions="Auto,*,Auto">
+  <Image Source="starfield.png" Aspect="AspectFill" InputTransparent="True" Grid.RowSpan="3" Opacity="0.8" /><ui:MobileHeader ShowPreferences="{Binding IsRegularUser}" />
+  <ScrollView Grid.Row="1"><VerticalStackLayout Padding="24,12,24,24" Spacing="18" MaximumWidthRequest="520">
+   <Label Text="YOUR OWN LITTLE UNIVERSE" Style="{StaticResource Eyebrow}" /><Label Text="Your corner of space." Style="{StaticResource PageTitle}" />
+   <Border Padding="22" StrokeThickness="0"><VerticalStackLayout Spacing="12"><Border WidthRequest="96" HeightRequest="96" HorizontalOptions="Center" StrokeThickness="0" BackgroundColor="{StaticResource AccentSoft}" StrokeShape="RoundRectangle 32"><Image Source="dotnet_bot.png" Margin="10" /></Border><Label Text="{Binding SignedInAs}" FontSize="12" TextColor="{StaticResource Muted}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" /><Button Text="Edit my profile  →" IsVisible="{Binding IsRegularUser}" Command="{Binding ProfileCommand}" /></VerticalStackLayout></Border>
+   <Border Padding="18" StrokeThickness="0"><VerticalStackLayout Spacing="6"><Label Text="Your space" FontFamily="OpenSansSemibold" FontSize="18" /><Label Text="Set your preferences and manage who can connect with you." Style="{StaticResource MutedText}" /><Button Text="Blocked accounts  →" Command="{Binding BlocksCommand}" Style="{StaticResource TextButton}" HorizontalOptions="Start" /><Button Text="Log out  →" Command="{Binding LogoutCommand}" Style="{StaticResource TextButton}" HorizontalOptions="Start" /></VerticalStackLayout></Border>
+   <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Accent}" IsVisible="{Binding ErrorMessage, Converter={StaticResource HasText}}" /><ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+   <Button Text="Open admin console →" Command="{Binding AdminConsoleCommand}" IsVisible="{Binding IsAdmin}" />
+   <Button IsVisible="{Binding IsRegularUser}" Text="Delete my account" Command="{Binding DeleteAccountCommand}" Style="{StaticResource TextButton}" TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+  </VerticalStackLayout></ScrollView>
+  <ui:BottomNavigation IsVisible="{Binding IsRegularUser}" Grid.Row="2" SelectedTab="You" />
+ </Grid>
+</ContentPage>

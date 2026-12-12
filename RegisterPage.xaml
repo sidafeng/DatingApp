@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:Dating.ViewModels" xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+ x:Class="Dating.RegisterPage" x:DataType="vm:RegisterViewModel" Title="Create account" Shell.FlyoutBehavior="Disabled">
+ <Grid><Image Source="starfield.png" Aspect="AspectFill" InputTransparent="True" /><ScrollView><VerticalStackLayout Padding="24,20,24,28" Spacing="8" MaximumWidthRequest="460">
+  <Button Text="‹  Back to login" Clicked="OnBackToLoginClicked" Style="{StaticResource TextButton}" HorizontalOptions="Start" />
+  <Label Text="YOUR NEXT CHAPTER" Style="{StaticResource Eyebrow}" Margin="0,16,0,4" /><Label Text="Start with you." Style="{StaticResource PageTitle}" /><Label Text="A few details. A world of possibilities." Style="{StaticResource MutedText}" Margin="0,0,0,16" />
+  <Grid ColumnDefinitions="*,*" ColumnSpacing="12"><VerticalStackLayout><Label Text="First name" Style="{StaticResource FieldLabel}" /><Border Padding="10,2"><Entry Text="{Binding FirstName}" Placeholder="First name" MaxLength="100" /></Border></VerticalStackLayout><VerticalStackLayout Grid.Column="1"><Label Text="Last name" Style="{StaticResource FieldLabel}" /><Border Padding="10,2"><Entry Text="{Binding LastName}" Placeholder="Last name" MaxLength="100" /></Border></VerticalStackLayout></Grid>
+  <Label Text="Email address" Style="{StaticResource FieldLabel}" /><Border Padding="12,2"><Entry Text="{Binding Email}" Placeholder="you@example.com" Keyboard="Email" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" /></Border>
+  <Label Text="Phone number · optional" Style="{StaticResource FieldLabel}" /><Border Padding="12,2"><Entry Text="{Binding PhoneNumber}" Placeholder="Include country code" Keyboard="Telephone" /></Border>
+  <Label Text="Date of birth" Style="{StaticResource FieldLabel}" /><Border Padding="12,2"><DatePicker Date="{Binding DateofBirth, Mode=TwoWay}" MaximumDate="{x:Static sys:DateTime.Today}" Format="MMM d, yyyy" /></Border><Label Text="Only your age appears on your profile. You must be 18+." Style="{StaticResource MutedText}" FontSize="11" />
+  <Label Text="{Binding AgeError}" IsVisible="{Binding HasAgeError}" TextColor="{StaticResource Accent}" />
+  <Label Text="Password" Style="{StaticResource FieldLabel}" /><Border Padding="12,2"><Entry Text="{Binding Password}" Placeholder="8–128 characters" IsPassword="True" MaxLength="128" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" /></Border>
+  <Label Text="Confirm password" Style="{StaticResource FieldLabel}" /><Border Padding="12,2"><Entry Text="{Binding ConfirmPassword}" Placeholder="One more time" IsPassword="True" MaxLength="128" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" Unfocused="OnConfirmPasswordUnfocused" /></Border>
+  <Label Text="{Binding PwError}" IsVisible="{Binding HasPwError}" TextColor="{StaticResource Accent}" /><Label Text="{Binding RegistrationError}" IsVisible="{Binding HasRegistrationError}" TextColor="{StaticResource Accent}" /><Label Text="{Binding StatusMessage}" TextColor="{StaticResource Sage}" IsVisible="{Binding StatusMessage, Converter={StaticResource HasText}}" />
+  <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="24" /><Button Text="Create my account  →" Command="{Binding CreateAccountCommand}" Margin="0,18,0,8" />
+ </VerticalStackLayout></ScrollView></Grid>
+</ContentPage>

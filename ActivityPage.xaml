@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:Dating.ViewModels" xmlns:models="clr-namespace:Dating.Models" xmlns:ui="clr-namespace:Dating.Controls"
+ x:Class="Dating.ActivityPage" x:Name="Page" x:DataType="vm:ActivityViewModel" Title="Activity">
+ <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+  <Image Source="starfield.png" Aspect="AspectFill" InputTransparent="True" Grid.RowSpan="5" Opacity="0.8" />
+  <ui:MobileHeader ShowBack="True" />
+  <Grid Grid.Row="1" Margin="24,12,20,20" ColumnDefinitions="*,46">
+   <VerticalStackLayout Spacing="5"><Label Text="Activity" Style="{StaticResource PageTitle}" /><Label Text="Your likes, matches and message updates in one place." Style="{StaticResource MutedText}" /></VerticalStackLayout>
+   <ImageButton Grid.Column="1" Source="icon_refresh.png" Command="{Binding RefreshCommand}" VerticalOptions="Center" SemanticProperties.Description="Refresh activity" />
+  </Grid>
+  <VerticalStackLayout Grid.Row="2" Margin="24,0,24,8"><Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Accent}" IsVisible="{Binding ErrorMessage, Converter={StaticResource HasText}}" /><ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="20" /></VerticalStackLayout>
+  <CollectionView Grid.Row="3" ItemsSource="{Binding Entries}" SelectionMode="None" Margin="20,0">
+   <CollectionView.ItemTemplate><DataTemplate x:DataType="models:ActivityResponse">
+    <Border Margin="0,0,0,12" Padding="16" StrokeThickness="0" SemanticProperties.Description="Open activity">
+     <Border.GestureRecognizers><TapGestureRecognizer x:DataType="{x:Null}" Command="{Binding Source={x:Reference Page}, Path=BindingContext.OpenCommand}" CommandParameter="{Binding .}" /></Border.GestureRecognizers>
+     <VerticalStackLayout Spacing="8"><Grid ColumnDefinitions="64,*" ColumnSpacing="14" InputTransparent="True">
+      <Border HeightRequest="64" WidthRequest="64" StrokeShape="RoundRectangle 20" StrokeThickness="0"><Image Source="{Binding IconSource}" Aspect="AspectFill" /></Border>
+      <VerticalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center"><Label Text="{Binding Title}" FontSize="16" FontFamily="OpenSansSemibold" /><Label Text="{Binding TimeLabel}" Style="{StaticResource MutedText}" FontSize="11" /><Label Text="{Binding ActionText}" TextColor="{StaticResource Accent}" FontSize="12" /></VerticalStackLayout>
+     </Grid><Button x:DataType="{x:Null}" Text="{Binding ActionText}" IsEnabled="{Binding CanOpen}" Style="{StaticResource TextButton}" Command="{Binding Source={x:Reference Page}, Path=BindingContext.OpenCommand}" CommandParameter="{Binding .}" HorizontalOptions="End" /></VerticalStackLayout>
+    </Border>
+   </DataTemplate></CollectionView.ItemTemplate>
+  </CollectionView>
+  <VerticalStackLayout Grid.Row="3" IsVisible="False" Padding="30,55" Spacing="12" InputTransparent="True">
+   <VerticalStackLayout.Triggers><MultiTrigger TargetType="VerticalStackLayout"><MultiTrigger.Conditions><BindingCondition Binding="{Binding Entries.Count}" Value="0" /><BindingCondition Binding="{Binding IsBusy}" Value="False" /><BindingCondition Binding="{Binding ErrorMessage}" Value="" /></MultiTrigger.Conditions><Setter Property="IsVisible" Value="True" /></MultiTrigger></VerticalStackLayout.Triggers>
+   <Label Text="No activity yet." FontSize="22" FontFamily="OpenSansSemibold" HorizontalTextAlignment="Center" /><Label Text="Your sent likes, matches and incoming message updates will appear here." Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+  </VerticalStackLayout>
+  <Button Grid.Row="4" Text="Load more" Command="{Binding LoadMoreCommand}" IsVisible="{Binding HasMore}" Margin="24,12" />
+ </Grid>
+</ContentPage>

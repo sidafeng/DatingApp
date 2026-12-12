@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Dating.AppShell"
+ Title="Dating" FlyoutBehavior="Flyout" FlyoutWidth="285" FlyoutBackgroundColor="{StaticResource Canvas}" Shell.NavBarIsVisible="False">
+ <Shell.FlyoutHeader>
+  <VerticalStackLayout Padding="28,44,28,28" Spacing="12">
+   <Image Source="dating_mark.png" HeightRequest="56" WidthRequest="56" HorizontalOptions="Start" />
+   <Label Text="Your universe." FontSize="24" FontFamily="OpenSansSemibold" />
+   <Label Text="Find a connection beyond the ordinary." Style="{StaticResource MutedText}" />
+  </VerticalStackLayout>
+ </Shell.FlyoutHeader>
+ <ShellContent x:Name="LoginContent" Title="Log in" Route="LoginPage" Shell.FlyoutItemIsVisible="False" />
+ <ShellContent x:Name="MainContent" Title="Discover" Icon="nav_discover.png" Route="MainPage" />
+ <ShellContent x:Name="MatchesContent" Title="Matches" Icon="nav_matches.png" Route="MatchesRoot" />
+ <ShellContent x:Name="MessagesContent" Title="Messages" Icon="nav_messages.png" Route="MessagesRoot" />
+ <ShellContent x:Name="AccountContent" Title="You" Icon="nav_profile.png" Route="AccountRoot" />
+ <ShellContent x:Name="AdminContent" Title="Admin console" Icon="icon_settings.png" Route="AdminRoot" Shell.FlyoutItemIsVisible="False" />
+ <MenuItem x:Name="ProfileMenu" Text="Edit profile &amp; preferences" Clicked="OnProfileClicked" />
+ <MenuItem x:Name="ActivityMenu" Text="Activity" Clicked="OnActivityClicked" />
+ <MenuItem Text="Help / About" Clicked="OnHelpClicked" />
+ <MenuItem Text="Blocked accounts" Clicked="OnBlockedAccountsClicked" />
+ <MenuItem Text="Log out" Clicked="OnLogoutClicked" />
+ <Shell.FlyoutFooter><VerticalStackLayout Padding="28" Spacing="8"><Label Text="DATING" Style="{StaticResource Eyebrow}" /><Label Text="A little closer. A little cosmic." Style="{StaticResource MutedText}" /></VerticalStackLayout></Shell.FlyoutFooter>
+</Shell>

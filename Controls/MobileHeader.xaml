@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Dating.Controls.MobileHeader">
+ <VerticalStackLayout Spacing="0">
+ <Grid Padding="16,8" ColumnDefinitions="46,*,46" BackgroundColor="{StaticResource Canvas}">
+  <ImageButton x:Name="MenuButton" Source="icon_menu.png" Clicked="OnMenuClicked" SemanticProperties.Description="Open navigation menu" />
+  <Label Grid.Column="1" Text="DATING" CharacterSpacing="4" FontSize="13" FontFamily="OpenSansSemibold" HorizontalOptions="Center" VerticalOptions="Center" />
+  <ImageButton x:Name="PreferencesButton" Grid.Column="2" Source="icon_settings.png" Clicked="OnPreferencesClicked" SemanticProperties.Description="Profile and preferences" />
+ </Grid>
+ <Border x:Name="MatchBanner" IsVisible="{Binding HasBanner}" Margin="16,0,16,8" Padding="12,6" BackgroundColor="#292547" Stroke="#B6A1FF" StrokeShape="RoundRectangle 12">
+  <Grid ColumnDefinitions="*,36" ColumnSpacing="8">
+   <Label Text="{Binding BannerText}" TextColor="#E8E3FF" FontSize="12" MaxLines="2" VerticalOptions="Center" SemanticProperties.Description="New match. View your matches."><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnMatchAlertTapped" /></Label.GestureRecognizers></Label>
+   <Button Grid.Column="1" Text="×" FontSize="20" Padding="0" BackgroundColor="Transparent" TextColor="#E8E3FF" Clicked="OnDismissMatchAlert" SemanticProperties.Description="Dismiss match alert" />
+  </Grid>
+ </Border>
+ </VerticalStackLayout>
+</ContentView>

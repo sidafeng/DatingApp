@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:Dating.ViewModels" xmlns:models="clr-namespace:Dating.Models" xmlns:ui="clr-namespace:Dating.Controls"
+ x:Class="Dating.DiscoveryPage" x:Name="Page" x:DataType="vm:DiscoveryViewModel" Title="Discover">
+ <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="0">
+  <Image Source="starfield.png" Aspect="AspectFill" InputTransparent="True" Grid.RowSpan="5" Opacity="0.8" />
+  <ui:MobileHeader />
+  <Grid Grid.Row="1" Margin="24,8,20,14" ColumnDefinitions="*,46">
+   <VerticalStackLayout Spacing="5"><Label Text="A UNIVERSE OF POSSIBILITIES" Style="{StaticResource Eyebrow}" FontSize="9" /><Label Text="Find your orbit." Style="{StaticResource PageTitle}" FontSize="27" /><Label Text="Different worlds. Shared interests." Style="{StaticResource MutedText}" /></VerticalStackLayout>
+   <ImageButton Grid.Column="1" Source="icon_refresh.png" Command="{Binding RefreshCommand}" VerticalOptions="Center" SemanticProperties.Description="Refresh profiles" />
+  </Grid>
+  <VerticalStackLayout Grid.Row="2" Margin="24,0,24,8" Spacing="4">
+   <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Accent}" IsVisible="{Binding ErrorMessage, Converter={StaticResource HasText}}" />
+   <Label Text="{Binding StatusMessage}" TextColor="{StaticResource Sage}" IsVisible="{Binding StatusMessage, Converter={StaticResource HasText}}" />
+   <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="20" /><Button Text="↶ Undo last Pass" Command="{Binding UndoPassCommand}" IsVisible="{Binding CanUndoPass}" Style="{StaticResource TextButton}" HorizontalOptions="Start" />
+  </VerticalStackLayout>
+  <CollectionView x:Name="ProfileList" Grid.Row="3" ItemsSource="{Binding Profiles}" SelectionMode="None" RemainingItemsThreshold="3" RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}" Margin="20,0">
+   
+   <CollectionView.ItemTemplate><DataTemplate x:DataType="models:DiscoveryProfileResponse">
+    <Border Margin="0,0,0,20" StrokeThickness="0" StrokeShape="RoundRectangle 26"><Border.GestureRecognizers><SwipeGestureRecognizer Direction="Right" Swiped="OnLikeSwiped" /><SwipeGestureRecognizer Direction="Left" Swiped="OnPassSwiped" /></Border.GestureRecognizers>
+     <VerticalStackLayout Spacing="0">
+      <Grid HeightRequest="420" BackgroundColor="{StaticResource Surface}">
+       <Image Source="{Binding PhotoSource}" Aspect="AspectFill"><Image.GestureRecognizers><TapGestureRecognizer Tapped="OnViewProfileTapped" /><SwipeGestureRecognizer Direction="Right" Swiped="OnLikeSwiped" /><SwipeGestureRecognizer Direction="Left" Swiped="OnPassSwiped" /></Image.GestureRecognizers></Image>
+       <BoxView InputTransparent="True"><BoxView.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" Offset="0" /><GradientStop Color="#00000000" Offset="0.38" /><GradientStop Color="#9910182C" Offset="0.7" /><GradientStop Color="#F510182C" Offset="1" /></LinearGradientBrush></BoxView.Background></BoxView>
+       <Grid ColumnDefinitions="Auto,*,Auto" Margin="14" VerticalOptions="Start" InputTransparent="True">
+        <Border Padding="10,6" StrokeThickness="0" BackgroundColor="#D9141D36" StrokeShape="RoundRectangle 14"><Label Text="{Binding ApproximateDistanceKm, StringFormat='Within ~{0} km'}" FontSize="10" TextColor="White" /></Border>
+        <Border Grid.Column="2" Padding="10,6" StrokeThickness="0" BackgroundColor="#D9141D36" StrokeShape="RoundRectangle 14"><Label Text="{Binding SharedInterestCount, StringFormat='{0} shared interests'}" TextColor="#D9F5EA" FontSize="10" /></Border>
+       </Grid>
+       <VerticalStackLayout Padding="20,16,20,20" Spacing="7" VerticalOptions="End" InputTransparent="True">
+        <Label FontSize="29" FontFamily="OpenSansSemibold" TextColor="White" MaxLines="2" LineBreakMode="TailTruncation"><Label.FormattedText><FormattedString><Span Text="{Binding FirstName}" /><Span Text=", " /><Span Text="{Binding Age}" /></FormattedString></Label.FormattedText></Label>
+        <Label Text="{Binding Career}" TextColor="#EEEAF9" FontSize="13" MaxLines="1" LineBreakMode="TailTruncation" IsVisible="{Binding Career, Converter={StaticResource HasText}}" />
+        <Label Text="{Binding Bio}" TextColor="#F1F2F8" FontSize="12" LineHeight="1.25" MaxLines="2" LineBreakMode="TailTruncation" IsVisible="{Binding Bio, Converter={StaticResource HasText}}" />
+       </VerticalStackLayout>
+      </Grid>
+      <VerticalStackLayout Padding="16,12,16,8" Spacing="4">
+       <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <Button x:DataType="{x:Null}" Text="✕  Pass" Style="{StaticResource SecondaryButton}" TextColor="{StaticResource Ink}" Command="{Binding Source={x:Reference Page}, Path=BindingContext.PassCommand}" CommandParameter="{Binding .}" SemanticProperties.Description="Pass on this profile" />
+        <Button Grid.Column="1" x:DataType="{x:Null}" Text="♥  Like" FontSize="16" Command="{Binding Source={x:Reference Page}, Path=BindingContext.LikeCommand}" CommandParameter="{Binding .}" SemanticProperties.Description="Like this profile" />
+       </Grid>
+       <Grid ColumnDefinitions="*,Auto">
+        <Button Text="View full profile →" x:DataType="{x:Null}" Command="{Binding Source={x:Reference Page}, Path=BindingContext.ViewProfileCommand}" CommandParameter="{Binding .}" Style="{StaticResource TextButton}" HorizontalOptions="Start" />
+        <Button Grid.Column="1" x:DataType="{x:Null}" Text="Block" Style="{StaticResource TextButton}" Command="{Binding Source={x:Reference Page}, Path=BindingContext.BlockCommand}" CommandParameter="{Binding .}" />
+       </Grid>
+       <Label Text="Swipe left to pass · right to like" Style="{StaticResource MutedText}" FontSize="10" HorizontalTextAlignment="Center" Margin="0,0,0,5" />
+      </VerticalStackLayout>
+     </VerticalStackLayout>
+    </Border>
+   </DataTemplate></CollectionView.ItemTemplate>
+  </CollectionView>
+<VerticalStackLayout Grid.Row="3" IsVisible="False" Padding="28,40" Spacing="14" VerticalOptions="Center"><VerticalStackLayout.Triggers><MultiTrigger TargetType="VerticalStackLayout"><MultiTrigger.Conditions><BindingCondition Binding="{Binding Profiles.Count}" Value="0" /><BindingCondition Binding="{Binding IsBusy}" Value="False" /><BindingCondition Binding="{Binding ErrorMessage}" Value="" /></MultiTrigger.Conditions><Setter Property="IsVisible" Value="True" /></MultiTrigger></VerticalStackLayout.Triggers><Image Source="orbit_planet.png" HeightRequest="120" /><Label Text="A quiet corner of the universe." FontSize="23" FontFamily="OpenSansSemibold" HorizontalTextAlignment="Center" /><Label Text="Try adjusting your preferences, or come back when someone new joins." Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" /><Button Text="Edit preferences" Style="{StaticResource SecondaryButton}" TextColor="{StaticResource Ink}" Clicked="OnEditPreferencesClicked" /></VerticalStackLayout>
+
+  <ui:BottomNavigation Grid.Row="4" SelectedTab="Discover" />
+ </Grid>
+</ContentPage>
